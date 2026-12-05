@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=5">
+<meta name="theme-color" content="#2a0a1f">
+<title>Happy 30th Monthsarry Baby 💖</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body{ margin:0; padding:0; }
+
+  body{
+    min-height:100vh;
+    min-height:100svh;
+    font-family:'Quicksand', system-ui, -apple-system, sans-serif;
+    color:#ffe9f2;
+    background:
+      radial-gradient(120% 80% at 50% 0%, #4d1238 0%, #2a0a1f 45%, #140410 100%);
+    background-attachment:fixed;
+    overflow-x:hidden;
+    position:relative;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  body.locked{ overflow:hidden; }
+
+  /* ============ FLOATING HEARTS ============ */
+  .hearts-layer{
+    position:fixed; inset:0;
+    pointer-events:none; z-index:0;
+    overflow:hidden;
+  }
+  .float-heart{
+    position:absolute;
+    bottom:-60px;
+    animation-name:rise;
+    animation-timing-function:linear;
+    animation-fill-mode:forwards;
+    will-change:transform,opacity;
+    filter:drop-shadow(0 0 8px rgba(255,120,180,.55));
+  }
+  @keyframes rise{
+    0%{ transform:translateY(0) rotate(0deg); opacity:0; }
+    12%{ opacity:1; }
+    82%{ opacity:1; }
+    100%{ transform:translateY(-118vh) rotate(45deg); opacity:0; }
+  }
+
+  /* ============ BURST ============ */
+  #burstLayer{ position:fixed; inset:0; pointer-events:none; z-index:9999; overflow:hidden; }
+  .burst-heart{
+    position:absolute;
+    transform:translate(-50%,-50%);
+    pointer-events:none;
+    will-change:transform,opacity;
+    animation:burst 1.5s cubic-bezier(.15,.75,.3,1) forwards;
+  }
+  @keyframes burst{
+    0%{ transform:translate(-50%,-50%) scale(.35) rotate(0deg); opacity:1; }
+    100%{
+      transform:translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.15) rotate(var(--rot));
+      opacity:0;
+    }
+  }
+
+  /* ============ LOADER ============ */
+  .loader{
+    position:fixed; inset:0; z-index:200;
+    display:grid; place-items:center;
+    padding:22px;
+    text-align:center;
+    background:radial-gradient(120% 90% at 50% 40%, #3f0e2d 0%, #1b0613 70%, #0c0308 100%);
+    transition:opacity .75s ease, visibility .75s ease;
+  }
+  .loader.hide{ opacity:0; visibility:hidden; pointer-events:none; }
+  .loader-inner{ width:100%; max-width:300px; }
+
+  .loader-heart{
+    display:block;
+    font-size:46px;
+    margin-bottom:16px;
+    animation:heartBeat 1.15s ease-in-out infinite;
+    filter:drop-shadow(0 0 24px rgba(255,120,180,.75));
+  }
+  @keyframes heartBeat{
+    0%,100%{ transform:scale(1); }
+    25%{ transform:scale(1.16); }
+    45%{ transform:scale(.95); }
+    62%{ transform:scale(1.09); }
+  }
+  .loader-text{
+    font-size:.9rem;
+    color:#ffd6e8;
+    margin:0 0 16px;
+    letter-spacing:.01em;
+    line-height:1.55;
+    padding:0 6px;
+  }
+  .loader-text small{
+    display:block;
+    margin-top:6px;
+    font-size:.66rem;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:rgba(255,180,210,.6);
+  }
+  .loader-bar{
+    height:7px;
+    border-radius:999px;
+    background:rgba(255,255,255,.09);
+    border:1px solid rgba(255,170,205,.22);
+    overflow:hidden;
+  }
+  .loader-fill{
+    height:100%; width:0%;
+    border-radius:999px;
+    background:linear-gradient(90deg,#ffb8d8,#ff8ec7,#ffd08a);
+    box-shadow:0 0 18px rgba(255,120,180,.75);
+    transition:width .28s ease;
+  }
+  .loader-pct{
+    margin:12px 0 0;
+    font-size:.68rem;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    color:rgba(255,180,210,.78);
+    font-weight:600;
+  }
+
+  /* ============ INTRO ============ */
+  .intro{
+    position:fixed; inset:0; z-index:100;
+    display:flex; align-items:center; justify-content:center;
+    padding:22px;
+    text-align:center;
+    background:radial-gradient(120% 90% at 50% 40%, #3f0e2d 0%, #1b0613 70%, #0c0308 100%);
+    transition:opacity .8s ease, visibility .8s ease;
+  }
+  .intro.hide{ opacity:0; visibility:hidden; pointer-events:none; }
+  .intro > div{ width:100%; max-width:340px; }
+
+  .intro-small{
+    font-size:.72rem;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:#ffb3d1;
+    opacity:.82;
+    margin:0;
+    line-height:1.5;
+  }
+  .envelope{
+    position:relative;
+    width:118px; height:118px;
+    border-radius:50%;
+    border:1px solid rgba(255,170,205,.38);
+    background:radial-gradient(circle at 35% 28%, rgba(255,255,255,.18), rgba(255,255,255,.04));
+    display:grid; place-items:center;
+    cursor:pointer;
+    margin:24px auto 20px;
+    padding:0;
+    outline:none;
+    animation:pulseGlow 2.6s ease-in-out infinite;
+    transition:transform .25s ease;
+  }
+  .envelope:active{ transform:scale(.93); }
+  .envelope-emoji{
+    font-size:52px; line-height:1;
+    display:block;
+    animation:bob 2.8s ease-in-out infinite;
+  }
+  @keyframes bob{
+    0%,100%{ transform:translateY(0) rotate(-4deg); }
+    50%{ transform:translateY(-9px) rotate(4deg); }
+  }
+  @keyframes pulseGlow{
+    0%,100%{ box-shadow:0 0 0 0 rgba(255,120,180,.5), 0 16px 44px rgba(0,0,0,.5); }
+    50%{ box-shadow:0 0 0 22px rgba(255,120,180,0), 0 16px 44px rgba(0,0,0,.5); }
+  }
+  .intro-hint{
+    font-family:'Great Vibes', cursive;
+    font-size:1.35rem;
+    color:#ffc9e0;
+    margin:0;
+    text-shadow:0 0 22px rgba(255,120,180,.6);
+  }
+  .intro-note{
+    font-size:.66rem;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:rgba(255,180,210,.62);
+    margin:12px 0 0;
+    line-height:1.6;
+  }
+  .tap-ripple{
+    position:absolute; inset:-1px;
+    border-radius:50%;
+    border:1px solid rgba(255,180,215,.5);
+    animation:ripple 2.6s ease-out infinite;
+    pointer-events:none;
+  }
+  @keyframes ripple{
+    0%{ transform:scale(1); opacity:.7; }
+    100%{ transform:scale(1.9); opacity:0; }
+  }
+
+  /* ============ MAIN ============ */
+  main{
+    position:relative; z-index:1;
+    width:100%;
+    max-width:640px;
+    margin:0 auto;
+    padding:calc(24px + env(safe-area-inset-top)) 14px 30px;
+  }
+  .hero{ text-align:center; }
+
+  .eyebrow{
+    display:inline-block;
+    font-size:.62rem;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:#ffc2dd;
+    background:rgba(255,255,255,.07);
+    border:1px solid rgba(255,170,205,.28);
+    border-radius:999px;
+    padding:7px 14px;
+    margin:0 0 14px;
+    backdrop-filter:blur(8px);
+    -webkit-backdrop-filter:blur(8px);
+  }
+  .script{ font-family:'Great Vibes', cursive; font-weight:400; }
+
+  h1{
+    font-size:clamp(2rem, 9.5vw, 3.4rem);
+    line-height:1.04;
+    margin:0 0 6px;
+    background:linear-gradient(100deg,#ffd9ea 0%,#ff8ec7 35%,#ffd08a 65%,#ff8ec7 100%);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    filter:drop-shadow(0 6px 26px rgba(255,110,175,.45));
+    padding:0 4px;
+    word-wrap:break-word;
+  }
+  .hero-sub{
+    font-size:.9rem;
+    color:#ffd6e8;
+    margin:10px 0 0;
+    letter-spacing:.01em;
+    padding:0 8px;
+    line-height:1.5;
+  }
+
+  /* ============ CHIPS ============ */
+  .chips{
+    display:flex;
+    gap:8px;
+    justify-content:center;
+    flex-wrap:wrap;
+    margin-top:22px;
+  }
+  .chip{
+    background:rgba(255,255,255,.06);
+    border:1px solid rgba(255,170,205,.28);
+    border-radius:16px;
+    padding:8px 12px;
+    min-width:76px;
+    flex:0 1 auto;
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
+    box-shadow:0 10px 26px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.14);
+  }
+  .chip b{
+    display:block;
+    font-size:1.22rem;
+    color:#ffd0e4;
+    letter-spacing:.5px;
+    line-height:1.2;
+  }
+  .chip span{
+    font-size:.58rem;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:#ffb3d1;
+    opacity:.85;
+  }
+
+  /* ============ LETTER ============ */
+  .letter{
+    position:relative;
+    margin-top:26px;
+    padding:22px 16px 20px;
+    border-radius:22px;
+    background:linear-gradient(160deg, rgba(255,255,255,.10), rgba(255,255,255,.035));
+    border:1px solid rgba(255,170,205,.22);
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+    box-shadow:0 26px 64px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.15);
+    overflow:hidden;
+  }
+  .letter::before{
+    content:'';
+    position:absolute;
+    top:-45%; left:-20%; right:-20%;
+    height:70%;
+    background:radial-gradient(closest-side, rgba(255,120,180,.32), transparent 75%);
+    filter:blur(18px);
+    pointer-events:none;
+  }
+  .seal{
+    position:relative;
+    display:block;
+    text-align:center;
+    font-size:1.5rem;
+    margin-bottom:4px;
+    filter:drop-shadow(0 0 14px rgba(255,120,180,.6));
+  }
+  .letter p{
+    position:relative;
+    font-size:.95rem;
+    line-height:1.72;
+    color:#ffe6f1;
+    font-weight:500;
+    margin:0 0 14px;
+    overflow-wrap:break-word;
+    word-wrap:break-word;
+  }
+  .letter p:last-child{ margin-bottom:0; }
+  .letter .hl{ color:#ffc2dd; font-weight:700; }
+  .letter .big{
+    font-family:'Great Vibes', cursive;
+    font-size:1.45rem;
+    line-height:1.35;
+    color:#ffb8d8;
+    text-align:center;
+    margin:18px 0 10px;
+    text-shadow:0 0 26px rgba(255,120,180,.55);
+  }
+  .divider{
+    height:1px;
+    border:0;
+    margin:18px 0;
+    background:linear-gradient(90deg, transparent, rgba(255,170,205,.45), transparent);
+  }
+
+  /* ============ PLANS ============ */
+  .plans{
+    margin-top:38px;
+    text-align:center;
+  }
+  .plans-title{
+    font-family:'Great Vibes', cursive;
+    font-size:1.65rem;
+    font-weight:400;
+    color:#ffc9e0;
+    margin:6px 0 4px;
+    text-shadow:0 0 26px rgba(255,120,180,.5);
+    line-height:1.25;
+    padding:0 4px;
+  }
+  .plans-sub{
+    margin:0 0 18px;
+    font-size:.84rem;
+    color:#ffb3d1;
+    line-height:1.5;
+    padding:0 8px;
+  }
+  .plan-list{
+    display:grid;
+    gap:12px;
+    text-align:left;
+  }
+  .plan{
+    display:grid;
+    grid-template-columns:46px 1fr;
+    gap:12px;
+    padding:14px;
+    border-radius:18px;
+    background:linear-gradient(150deg, rgba(255,255,255,.09), rgba(255,255,255,.03));
+    border:1px solid rgba(255,170,205,.22);
+    box-shadow:0 16px 40px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.12);
+    backdrop-filter:blur(12px);
+    -webkit-backdrop-filter:blur(12px);
+    transition:border-color .35s ease, box-shadow .35s ease, transform .35s ease;
+  }
+  .plan-emoji{
+    width:46px; height:46px;
+    display:grid; place-items:center;
+    font-size:1.4rem;
+    border-radius:14px;
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,170,205,.2);
+    transition:background .35s ease;
+  }
+  .plan-body h3{
+    margin:0 0 3px;
+    font-size:.95rem;
+    color:#ffe0ee;
+    letter-spacing:.01em;
+    line-height:1.3;
+  }
+  .plan-body p{
+    margin:0;
+    font-size:.78rem;
+    line-height:1.55;
+    color:#f3c9dd;
+    overflow-wrap:break-word;
+  }
+  .plan-btn{
+    grid-column:1 / -1;
+    justify-self:start;
+    margin-top:4px;
+    font-family:'Quicksand', sans-serif;
+    font-weight:700;
+    font-size:.76rem;
+    letter-spacing:.02em;
+    padding:9px 16px;
+    min-height:36px;
+    border-radius:999px;
+    cursor:pointer;
+    color:#ffd6e8;
+    background:rgba(255,255,255,.07);
+    border:1px solid rgba(255,170,205,.35);
+    transition:background .3s ease, color .3s ease, border-color .3s ease, transform .2s ease;
+  }
+  .plan-btn:active{ transform:scale(.94); }
+  .plan.done{
+    border-color:rgba(255,150,200,.65);
+    box-shadow:0 18px 46px rgba(255,90,160,.26), inset 0 1px 0 rgba(255,255,255,.16);
+    transform:translateY(-2px);
+  }
+  .plan.done .plan-emoji{ background:rgba(255,150,200,.24); }
+  .plan.done .plan-btn{
+    background:linear-gradient(135deg,#ffd9ea,#ff9fcd);
+    color:#3a0a24;
+    border-color:transparent;
+  }
+  .plan-progress{
+    margin:16px 0 0;
+    font-size:.66rem;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:rgba(255,180,210,.7);
+    font-weight:600;
+  }
+  .all-done{
+    font-family:'Great Vibes', cursive;
+    font-size:1.35rem;
+    color:#ffc9e0;
+    margin:10px 0 0;
+    opacity:0;
+    transform:translateY(10px);
+    transition:opacity .7s ease, transform .7s ease;
+    text-shadow:0 0 24px rgba(255,120,180,.6);
+    line-height:1.35;
+    padding:0 4px;
+  }
+  .all-done.show{ opacity:1; transform:none; }
+
+  /* ============ FINAL ============ */
+  .final{
+    text-align:center;
+    margin-top:34px;
+  }
+  .love-btn{
+    font-family:'Quicksand', sans-serif;
+    font-weight:700;
+    font-size:.9rem;
+    letter-spacing:.03em;
+    color:#3a0a24;
+    background:linear-gradient(135deg,#ffd9ea,#ff9fcd 55%,#ffc38a);
+    border:0;
+    border-radius:999px;
+    padding:14px 26px;
+    min-height:48px;
+    cursor:pointer;
+    box-shadow:0 14px 38px rgba(255,110,175,.4), inset 0 1px 0 rgba(255,255,255,.6);
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .love-btn:active{ transform:scale(.95); box-shadow:0 8px 22px rgba(255,110,175,.35); }
+  .hidden-msg{
+    font-family:'Great Vibes', cursive;
+    font-size:1.4rem;
+    color:#ffc9e0;
+    margin:18px 0 0;
+    min-height:2rem;
+    opacity:0;
+    transform:translateY(10px);
+    transition:opacity .7s ease, transform .7s ease;
+    text-shadow:0 0 24px rgba(255,120,180,.6);
+    line-height:1.35;
+    padding:0 6px;
+  }
+  .hidden-msg.show{ opacity:1; transform:none; }
+
+  .sign{
+    text-align:center;
+    font-size:1.5rem;
+    color:#ffb8d8;
+    margin:34px 0 0;
+    text-shadow:0 0 26px rgba(255,120,180,.5);
+    line-height:1.35;
+    padding:0 6px;
+  }
+
+  /* ============ MUSIC TOGGLE ============ */
+  .music-btn{
+    position:fixed;
+    right:14px;
+    bottom:calc(14px + env(safe-area-inset-bottom));
+    z-index:50;
+    width:48px; height:48px;
+    border-radius:50%;
+    display:grid; place-items:center;
+    font-size:1.15rem;
+    cursor:pointer;
+    padding:0;
+    color:#ffd6e8;
+    background:linear-gradient(150deg, rgba(255,255,255,.18), rgba(255,255,255,.05));
+    border:1px solid rgba(255,170,205,.42);
+    backdrop-filter:blur(12px);
+    -webkit-backdrop-filter:blur(12px);
+    box-shadow:0 12px 30px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.18);
+    transition:transform .2s ease, box-shadow .3s ease, opacity .6s ease, visibility .6s ease;
+    opacity:0;
+    visibility:hidden;
+  }
+  .music-btn.visible{ opacity:1; visibility:visible; }
+  .music-btn:active{ transform:scale(.9); }
+  .music-btn.on{ animation:musicPulse 2.2s ease-in-out infinite; }
+  @keyframes musicPulse{
+    0%,100%{ box-shadow:0 0 0 0 rgba(255,120,180,.55), 0 12px 30px rgba(0,0,0,.45); }
+    50%{ box-shadow:0 0 0 14px rgba(255,120,180,0), 0 12px 30px rgba(0,0,0,.45); }
+  }
+
+  /* ============ FOOTER ============ */
+  footer{
+    position:relative; z-index:1;
+    text-align:center;
+    font-size:.6rem;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color:rgba(255,180,210,.5);
+    padding:6px 18px calc(90px + env(safe-area-inset-bottom));
+    line-height:1.6;
+  }
+
+  /* ============ REVEAL ============ */
+  .reveal{
+    opacity:0;
+    transform:translateY(24px);
+    transition:opacity .9s ease, transform .9s cubic-bezier(.2,.8,.2,1);
+    transition-delay:var(--d, 0ms);
+  }
+  .reveal.in{ opacity:1; transform:none; }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; }
+    .reveal{ opacity:1; transform:none; }
+  }
+
+  /* ============ LARGER PHONES / SMALL TABLETS ============ */
+  @media (min-width:420px){
+    main{ padding-left:18px; padding-right:18px; }
+    h1{ font-size:clamp(2.3rem, 10vw, 3.6rem); }
+    .letter{ padding:26px 20px 22px; border-radius:24px; }
+    .letter p{ font-size:1rem; line-height:1.78; }
+    .letter .big{ font-size:1.6rem; }
+    .chip{ padding:9px 14px; min-width:82px; }
+    .chip b{ font-size:1.3rem; }
+    .plan{ grid-template-columns:50px 1fr; gap:13px; padding:15px; }
+    .plan-emoji{ width:50px; height:50px; font-size:1.5rem; }
+    .plan-body h3{ font-size:1rem; }
+    .plan-body p{ font-size:.82rem; }
+    .plans-title{ font-size:1.8rem; }
+    .envelope{ width:126px; height:126px; }
+    .envelope-emoji{ font-size:56px; }
+  }
+
+  /* ============ DESKTOP ============ */
+  @media (min-width:600px){
+    main{ padding:44px 22px 40px; }
+    h1{ font-size:clamp(2.8rem, 7vw, 4.2rem); }
+    .hero-sub{ font-size:1.02rem; }
+    .chips{ gap:10px; margin-top:26px; }
+    .chip{ padding:10px 16px; min-width:86px; border-radius:18px; }
+    .chip b{ font-size:1.4rem; }
+    .chip span{ font-size:.66rem; }
+    .letter{ padding:34px 30px 28px; border-radius:26px; margin-top:34px; }
+    .letter p{ font-size:1.05rem; line-height:1.85; margin-bottom:18px; }
+    .letter .big{ font-size:1.75rem; margin:26px 0 14px; }
+    .eyebrow{ font-size:.7rem; letter-spacing:.28em; padding:8px 16px; margin-bottom:18px; }
+    .plan-list{ gap:14px; }
+    .plan{ padding:16px; border-radius:22px; grid-template-columns:54px 1fr; gap:14px; }
+    .plan-emoji{ width:54px; height:54px; font-size:1.7rem; border-radius:16px; }
+    .plan-body h3{ font-size:1.03rem; }
+    .plan-body p{ font-size:.85rem; }
+    .plan-btn{ font-size:.82rem; padding:10px 18px; min-height:38px; }
+    .plans-title{ font-size:2.1rem; }
+    .plans-sub{ font-size:.92rem; }
+    .music-btn{ width:54px; height:54px; font-size:1.3rem; right:16px; bottom:calc(16px + env(safe-area-inset-bottom)); }
+    footer{ padding-bottom:calc(70px + env(safe-area-inset-bottom)); font-size:.7rem; }
+    .sign{ font-size:1.9rem; margin-top:44px; }
+  }
+</style>
+</head>
+<body class="locked">
+
+<div class="hearts-layer" id="heartsLayer" aria-hidden="true"></div>
+<div id="burstLayer" aria-hidden="true"></div>
+<div id="ytPlayer"></div>
+
+<!-- ============ LOADER ============ -->
+<div class="loader" id="loader">
+  <div class="loader-inner">
+    <span class="loader-heart">💖</span>
+    <p class="loader-text">
+      Naghahanda ng sorpresa at kanta para sayo…
+      <small>please wait, baby ko</small>
+    </p>
+    <div class="loader-bar"><div class="loader-fill" id="loaderFill"></div></div>
+    <p class="loader-pct" id="loaderPct">0%</p>
+  </div>
+</div>
+
+<!-- ============ INTRO ============ -->
+<div class="intro" id="intro">
+  <div>
+    <p class="intro-small">May sorpresa ako para sayo…</p>
+    <button class="envelope" id="openBtn" aria-label="Buksan ang sorpresa">
+      <span class="tap-ripple"></span>
+      <span class="envelope-emoji">💌</span>
+    </button>
+    <p class="intro-hint">i-tap mo 'to, baby ko 💗</p>
+    <p class="intro-note">🎵 naka-ready na ang kanta — i-on ang volume</p>
+  </div>
+</div>
+
+<!-- ============ MAIN ============ -->
+<main id="main">
+
+  <header class="hero">
+    <p class="eyebrow">✨ 30th Monthsarry ✨</p>
+    <h1 class="script">Happy 30th<br>Monthsarry Babyy</h1>
+    <p class="hero-sub">💋🌹 I love youuuu so much 💝</p>
+
+    <div class="chips">
+      <div class="chip"><b>30</b><span>Months</span></div>
+      <div class="chip"><b>913</b><span>Days</span></div>
+      <div class="chip"><b>∞</b><span>Love</span></div>
+    </div>
+  </header>
+
+  <article class="letter">
+    <span class="seal">💌</span>
+
+    <p class="reveal">Happy 30th Monthsarry Babyy 💋🌹 <span class="hl">I love youuuu so much</span> 💝</p>
+
+    <p class="reveal">Thank you for being by my side always, thru my ups and down. <span class="hl">Nandyan ka pa rin sakin</span> kahit na nakakainis ako.</p>
+
+    <p class="reveal">I know you have so many expectations from me na siguro 'di ko naattain yon, kaya ganyan ka ngayon. I know I'll do better — but I'll do it <span class="hl">more better pa, love</span>. And naiintindihan ko naman yon.</p>
+
+    <p class="reveal">Sorry love sa mga kasalanan kong nagawa sayo before. Alam kong mahirap for you — pagpasensyahan mo na please. Alam kong bumabalik pa rin yon, pero <span class="hl">love na love pa rin kita</span>.</p>
+
+    <p class="reveal">Gusto kong mag-level up pa — 'di lang tayo mag-stick lang sa gantong situations. <span class="hl">Magsisipag ako para sayo, love ko.</span></p>
+
+    <p class="reveal">And sana may mga bagay kang natutunan sakin at naiintindihan. I hope na mag-grow pa tayo nang sabay, para in the future we're ready to be soon <span class="hl">your HUSBAND and my WIFE</span> 💍</p>
+
+    <p class="reveal">Thank you so much sa lahat, love. Sa super duper efforts mo sakin — I appreciated lahat yon, super na-appreciate ko. And <span class="hl">ikaw lang at ikaw lang</span> ang mamahalin ko 🫵🏼 at pagnanasahan ko 🥺</p>
+
+    <hr class="divider">
+
+    <p class="big reveal">I love youuuu so much, baby ko 💋💖</p>
+
+    <p class="reveal" style="text-align:center;">HAPPY 30TH MONTHSARRY SATIN BABY<br>I love youuuu 😚💓🫦💗</p>
+  </article>
+
+  <!-- ============ OUR PLANS ============ -->
+  <section class="plans" id="plans">
+    <p class="eyebrow reveal">✨ Our Next Adventures ✨</p>
+    <h2 class="plans-title reveal">Mga plano natin, love</h2>
+    <p class="plans-sub reveal">Tara, gawin natin lahat 'to nang sabay 💗</p>
+
+    <div class="plan-list">
+
+      <article class="plan reveal" data-plan="brigino">
+        <div class="plan-emoji">⛰️</div>
+        <div class="plan-body">
+          <h3>Mt. Brigino</h3>
+          <p>Akyat tayo, baby! Sunrise sa taas, malamig na hangin, picture-picture, at kape habang naka-sandal sa'yo.</p>
+        </div>
+        <button class="plan-btn" type="button" aria-pressed="false">Plano na 'to 💗</button>
+      </article>
+
+      <article class="plan reveal" data-plan="garay">
+        <div class="plan-emoji">🏊</div>
+        <div class="plan-body">
+          <h3>Swimming sa Garay</h3>
+          <p>Beach day! Swimming, sound of the waves, tawanan sa tubig, at picture na basang-basa tayo. 🌊</p>
+        </div>
+        <button class="plan-btn" type="button" aria-pressed="false">Plano na 'to 💗</button>
+      </article>
+
+      <article class="plan reveal" data-plan="manila">
+        <div class="plan-emoji">🏙️</div>
+        <div class="plan-body">
+          <h3>Manila Gala</h3>
+          <p>City date! Lakad-lakad, kain sa labas, gala hanggang gabi — kahit saan, basta magkasama tayo.</p>
+        </div>
+        <button class="plan-btn" type="button" aria-pressed="false">Plano na 'to 💗</button>
+      </article>
+
+    </div>
+
+    <p class="plan-progress" id="planProgress">0 / 3 na-plano</p>
+    <p class="all-done" id="allDone">Lahat 'to, gagawin natin. Promise. 💍💖</p>
+  </section>
+
+  <section class="final reveal">
+    <button class="love-btn" id="loveBtn">Pindutin mo ako 💗</button>
+    <p class="hidden-msg" id="hiddenMsg">Ikaw lang. Palagi. 🫵🏼🥺</p>
+  </section>
+
+  <p class="script sign reveal">— from your love, always 💖</p>
+
+</main>
+
+<footer>made with so much love, para sayo lang 💝</footer>
+
+<button class="music-btn" id="musicBtn" type="button" aria-label="I-toggle ang kanta" title="Kanta natin 🎵">🎵</button>
+
+<script>
+(function(){
+  "use strict";
+
+  var heartsLayer = document.getElementById('heartsLayer');
+  var burstLayer  = document.getElementById('burstLayer');
+  var intro       = document.getElementById('intro');
+  var openBtn     = document.getElementById('openBtn');
+  var loveBtn     = document.getElementById('loveBtn');
+  var hiddenMsg   = document.getElementById('hiddenMsg');
+  var musicBtn    = document.getElementById('musicBtn');
+
+  var loader      = document.getElementById('loader');
+  var loaderFill  = document.getElementById('loaderFill');
+  var loaderPct   = document.getElementById('loaderPct');
+
+  var YT_ID = 'b-za3TpBArY';
+
+  /* ============ LOADER + MUSIC PRELOAD ============ */
+  var progress       = 0;
+  var loadingDone    = false;
+  var playerReady    = false;
+  var minTimeElapsed = false;
+  var player         = null;
+  var musicOn        = false;
+
+  function setProgress(p){
+    progress = Math.max(progress, Math.min(100, p));
+    loaderFill.style.width = progress + '%';
+    loaderPct.textContent  = Math.round(progress) + '%';
+  }
+
+  var simIv = setInterval(function(){
+    if (loadingDone) return;
+    if (progress < 90){
+      setProgress(progress + (90 - progress) * 0.07 + 0.35);
+    }
+  }, 120);
+
+  setTimeout(function(){ minTimeElapsed = true; tryFinishLoading(); }, 1900);
+
+  function tryFinishLoading(){
+    if (loadingDone) return;
+    if (!playerReady || !minTimeElapsed) return;
+    loadingDone = true;
+    setProgress(100);
+    clearInterval(simIv);
+    setTimeout(function(){ loader.classList.add('hide'); }, 420);
+  }
+
+  setTimeout(function(){
+    if (!loadingDone){
+      playerReady = true;
+      minTimeElapsed = true;
+      tryFinishLoading();
+    }
+  }, 8000);
+
+  window.onYouTubeIframeAPIReady = function(){
+    player = new YT.Player('ytPlayer', {
+      videoId: YT_ID,
+      playerVars: {
+        autoplay: 0,
+        loop: 1,
+        playlist: YT_ID,
+        playsinline: 1,
+        controls: 0,
+        rel: 0,
+        modestbranding: 1
+      },
+      events: {
+        onReady: function(e){
+          playerReady = true;
+          try {
+            e.target.mute();
+            e.target.setVolume(85);
+            e.target.playVideo();
+          } catch(err){}
+          tryFinishLoading();
+        }
+      }
+    });
+  };
+
+  function startMusic(){
+    if (!player) return;
+    try {
+      player.unMute();
+      player.setVolume(85);
+      if (player.getPlayerState() !== 1) player.playVideo();
+    } catch(err){}
+    musicOn = true;
+    updateMusicBtn();
+  }
+
+  function updateMusicBtn(){
+    musicBtn.classList.toggle('on', musicOn);
+    musicBtn.textContent = musicOn ? '🎵' : '🔇';
+    musicBtn.setAttribute('aria-label', musicOn ? 'I-pause ang kanta' : 'I-play ang kanta');
+  }
+
+  musicBtn.addEventListener('click', function(){
+    if (!player) { startMusic(); return; }
+    if (musicOn){
+      try { player.pauseVideo(); } catch(err){}
+      musicOn = false;
+    } else {
+      try { player.unMute(); player.playVideo(); } catch(err){}
+      musicOn = true;
+    }
+    updateMusicBtn();
+  });
+
+  /* ============ FLOATING HEARTS ============ */
+  var FLOAT_CHARS = ['💖','💗','💕','🌹','✨','💝','❤️'];
+
+  function spawnFloat(){
+    var el = document.createElement('span');
+    el.className = 'float-heart';
+    el.textContent = FLOAT_CHARS[Math.floor(Math.random() * FLOAT_CHARS.length)];
+    var dur = 9 + Math.random() * 9;
+    el.style.left = (Math.random() * 94) + 'vw';
+    el.style.fontSize = (12 + Math.random() * 20) + 'px';
+    el.style.animationDuration = dur + 's';
+    el.style.animationDelay = (Math.random() * 1.5) + 's';
+    heartsLayer.appendChild(el);
+    setTimeout(function(){ el.remove(); }, (dur + 2) * 1000);
+  }
+
+  for (var i = 0; i < 9; i++) setTimeout(spawnFloat, i * 260);
+  setInterval(spawnFloat, 750);
+
+  /* ============ BURST ============ */
+  var BURST_CHARS = ['💖','💗','💕','🌹','💋','✨','💝','❤️','🫶'];
+
+  function burst(x, y, count){
+    count = count || 36;
+    for (var i = 0; i < count; i++){
+      (function(){
+        var el = document.createElement('span');
+        el.className = 'burst-heart';
+        el.textContent = BURST_CHARS[Math.floor(Math.random() * BURST_CHARS.length)];
+
+        var angle = Math.random() * Math.PI * 2;
+        var dist  = 70 + Math.random() * 280;
+        var tx = Math.cos(angle) * dist;
+        var ty = Math.sin(angle) * dist - 70;
+
+        el.style.left = x + 'px';
+        el.style.top  = y + 'px';
+        el.style.fontSize = (14 + Math.random() * 24) + 'px';
+        el.style.setProperty('--tx', tx + 'px');
+        el.style.setProperty('--ty', ty + 'px');
+        el.style.setProperty('--rot', (Math.random() * 720 - 360) + 'deg');
+        el.style.animationDelay = (Math.random() * 0.18) + 's';
+
+        burstLayer.appendChild(el);
+        setTimeout(function(){ el.remove(); }, 2000);
+      })();
+    }
+  }
+
+  /* ============ OPEN ============ */
+  var opened = false;
+
+  function openSurprise(){
+    if (opened) return;
+    opened = true;
+
+    intro.classList.add('hide');
+    document.body.classList.remove('locked');
+
+    startMusic();
+    musicBtn.classList.add('visible');
+
+    burst(window.innerWidth / 2, window.innerHeight / 2, 44);
+    setTimeout(function(){ burst(window.innerWidth / 2, window.innerHeight * 0.45, 26); }, 380);
+
+    setTimeout(initReveal, 350);
+    setTimeout(startCount, 300);
+  }
+
+  openBtn.addEventListener('click', openSurprise);
+  openBtn.addEventListener('touchstart', function(e){ e.preventDefault(); openSurprise(); }, { passive: false });
+
+  /* ============ SCROLL REVEAL ============ */
+  var revealEls = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+
+  function showAll(){ revealEls.forEach(function(el){ el.classList.add('in'); }); }
+
+  function initReveal(){
+    if (!('IntersectionObserver' in window)) { showAll(); return; }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting){
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -6% 0px' });
+
+    revealEls.forEach(function(el, i){
+      el.style.setProperty('--d', Math.min(i * 50, 400) + 'ms');
+      io.observe(el);
+    });
+    setTimeout(showAll, 6000);
+  }
+
+  /* ============ LOVE BUTTON ============ */
+  var loveTaps = 0;
+  var LOVE_LINES = [
+    'Ikaw lang. Palagi. 🫵🏼🥺',
+    'Mahal na mahal kita, baby 💋',
+    'Sayo lang ako, walang iba 🌹',
+    'Soon, Mr. & Mrs. 💍💖',
+    'Salamat sa 30 months, love 🥺💗'
+  ];
+
+  loveBtn.addEventListener('click', function(){
+    var r = loveBtn.getBoundingClientRect();
+    burst(r.left + r.width / 2, r.top + r.height / 2, 40);
+    hiddenMsg.textContent = LOVE_LINES[loveTaps % LOVE_LINES.length];
+    loveTaps++;
+    hiddenMsg.classList.remove('show');
+    void hiddenMsg.offsetWidth;
+    hiddenMsg.classList.add('show');
+  });
+
+  /* ============ PLANS ============ */
+  var planCards    = Array.prototype.slice.call(document.querySelectorAll('.plan'));
+  var planProgress = document.getElementById('planProgress');
+  var allDone      = document.getElementById('allDone');
+
+  function updatePlans(){
+    var done = planCards.filter(function(c){ return c.classList.contains('done'); }).length;
+    planProgress.textContent = done + ' / ' + planCards.length + ' na-plano';
+
+    if (done === planCards.length){
+      allDone.classList.add('show');
+      burst(window.innerWidth / 2, window.innerHeight * 0.6, 50);
+      setTimeout(function(){ burst(window.innerWidth / 2, window.innerHeight * 0.5, 30); }, 320);
+    } else {
+      allDone.classList.remove('show');
+    }
+  }
+
+  planCards.forEach(function(card){
+    var btn = card.querySelector('.plan-btn');
+    btn.addEventListener('click', function(){
+      var isDone = card.classList.toggle('done');
+      btn.setAttribute('aria-pressed', isDone ? 'true' : 'false');
+      btn.textContent = isDone ? 'Tara na! ✅' : "Plano na 'to 💗";
+      var r = btn.getBoundingClientRect();
+      burst(r.left + r.width / 2, r.top + r.height / 2, isDone ? 26 : 10);
+      updatePlans();
+    });
+  });
+
+  updatePlans();
+
+  /* ============ TINY HEARTS ON TAP ============ */
+  document.addEventListener('click', function(e){
+    if (openBtn.contains(e.target)) return;
+    if (loveBtn.contains(e.target)) return;
+    if (musicBtn.contains(e.target)) return;
+    if (e.target.closest && e.target.closest('.plan-btn')) return;
+    if (Math.random() > 0.55) return;
+    burst(e.clientX, e.clientY, 6);
+  });
+
+  /* ============ COUNT-UP ============ */
+  function countUp(el, target, dur){
+    var start = performance.now();
+    function step(now){
+      var p = Math.min((now - start) / dur, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(target * eased);
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  var monthChip = document.querySelectorAll('.chip b')[0];
+  var daysChip  = document.querySelectorAll('.chip b')[1];
+  if (monthChip) monthChip.textContent = '0';
+  if (daysChip)  daysChip.textContent  = '0';
+
+  var counted = false;
+  function startCount(){
+    if (counted) return;
+    counted = true;
+    if (monthChip) countUp(monthChip, 30, 1300);
+    if (daysChip)  countUp(daysChip, 913, 1700);
+  }
+
+})();
+</script>
+
+<script src="https://www.youtube.com/iframe_api"></script>
+
+</body>
+</html>
