@@ -27,6 +27,19 @@
   }
   body.locked{ overflow:hidden; }
 
+  /* ============ HIDDEN YOUTUBE PLAYER ============ */
+  /* This hides the video completely while keeping the audio playing */
+  #ytPlayer, #ytPlayer iframe {
+    position: fixed !important;
+    top: -9999px !important;
+    left: -9999px !important;
+    width: 1px !important;
+    height: 1px !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    z-index: -999 !important;
+  }
+
   /* ============ FLOATING HEARTS ============ */
   .hearts-layer{
     position:fixed; inset:0;
@@ -610,6 +623,8 @@
 
 <div class="hearts-layer" id="heartsLayer" aria-hidden="true"></div>
 <div id="burstLayer" aria-hidden="true"></div>
+
+<!-- Hidden YouTube player for audio -->
 <div id="ytPlayer"></div>
 
 <!-- ============ LOADER ============ -->
